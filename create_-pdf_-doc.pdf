@@ -1,0 +1,354 @@
+"""
+PDF Documentation Generator for Chatbot_with_Web Project
+This script creates a comprehensive PDF documentation of the entire project.
+"""
+
+from reportlab.lib.pagesizes import letter, A4
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Preformatted, PageBreak
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.units import inch
+from reportlab.lib.colors import black, blue, darkgreen
+import os
+from datetime import datetime
+
+def create_pdf_documentation():
+    """Create a comprehensive PDF documentation of the Chatbot_with_Web project"""
+    
+    # Create PDF document
+    pdf_filename = "Chatbot_with_Web_Documentation.pdf"
+    doc = SimpleDocTemplate(pdf_filename, pagesize=A4,
+                          rightMargin=72, leftMargin=72,
+                          topMargin=72, bottomMargin=18)
+    
+    # Get styles
+    styles = getSampleStyleSheet()
+    
+    # Custom styles
+    title_style = ParagraphStyle(
+        'CustomTitle',
+        parent=styles['Heading1'],
+        fontSize=24,
+        spaceAfter=30,
+        alignment=1,  # Center alignment
+        textColor=blue
+    )
+    
+    heading_style = ParagraphStyle(
+        'CustomHeading',
+        parent=styles['Heading2'],
+        fontSize=16,
+        spaceAfter=12,
+        textColor=darkgreen
+    )
+    
+    subheading_style = ParagraphStyle(
+        'CustomSubheading',
+        parent=styles['Heading3'],
+        fontSize=14,
+        spaceAfter=10,
+        textColor=black
+    )
+    
+    code_style = ParagraphStyle(
+        'CodeStyle',
+        parent=styles['Normal'],
+        fontSize=8,
+        fontName='Courier',
+        leftIndent=20,
+        rightIndent=20,
+        spaceAfter=12
+    )
+    
+    # Story elements
+    story = []
+    
+    # Title Page
+    story.append(Paragraph("Chatbot with Web Integration", title_style))
+    story.append(Spacer(1, 0.5*inch))
+    story.append(Paragraph("End-to-End Agentic AI Chatbot Project", styles['Heading2']))
+    story.append(Spacer(1, 0.3*inch))
+    story.append(Paragraph(f"Generated on: {datetime.now().strftime('%B %d, %Y')}", styles['Normal']))
+    story.append(PageBreak())
+    
+    # Table of Contents
+    story.append(Paragraph("Table of Contents", heading_style))
+    toc_items = [
+        "1. Project Overview",
+        "2. Project Structure",
+        "3. Dependencies",
+        "4. Core Components",
+        "   4.1 Main Application (app.py)",
+        "   4.2 Main Module (main.py)",
+        "   4.3 LLM Integration (GroqLLM)",
+        "   4.4 State Management",
+        "   4.5 Graph Builder",
+        "   4.6 Chatbot Nodes",
+        "   4.7 Search Tools",
+        "   4.8 User Interface Components",
+        "5. Configuration Files",
+        "6. How It Works",
+        "7. Setup Instructions"
+    ]
+    
+    for item in toc_items:
+        story.append(Paragraph(item, styles['Normal']))
+    story.append(PageBreak())
+    
+    # 1. Project Overview
+    story.append(Paragraph("1. Project Overview", heading_style))
+    overview_text = """
+    This is an End-to-End Agentic AI Chatbot project that leverages LangGraph and LangChain 
+    to create intelligent conversational agents. The project supports two main use cases:
+    
+    • Basic Chatbot: A simple conversational AI using Groq LLM
+    • Chatbot with Web: An enhanced chatbot with web search capabilities using Tavily
+    
+    The application features a Streamlit-based web interface for easy interaction and 
+    configuration. It uses a modular architecture with clear separation of concerns.
+    """
+    story.append(Paragraph(overview_text, styles['Normal']))
+    story.append(Spacer(1, 0.3*inch))
+    
+    # 2. Project Structure
+    story.append(Paragraph("2. Project Structure", heading_style))
+    structure_text = """
+    Chatbot_with_Web/
+    ├── app.py                          # Main entry point
+    ├── README.md                       # Project documentation
+    ├── requirements.txt                # Python dependencies
+    └── src/
+        └── langgraphagenticai/
+            ├── main.py                 # Core application logic
+            ├── LLMS/
+            │   └── groqllm.py         # Groq LLM integration
+            ├── graph/
+            │   └── graph_builder.py   # Graph construction logic
+            ├── nodes/
+            │   ├── basic_chatbot_node.py      # Basic chatbot logic
+            │   └── chatbot_with_Tool_node.py  # Tool-enhanced chatbot
+            ├── state/
+            │   └── state.py           # State management
+            ├── tools/
+            │   └── search_tool.py     # Web search tools
+            └── ui/
+                ├── uiconfigfile.py    # Configuration management
+                ├── uiconfigfile.ini   # UI configuration
+                └── streamlitui/
+                    ├── loadui.py      # UI loading logic
+                    └── display_result.py  # Result display
+    """
+    story.append(Preformatted(structure_text, code_style))
+    story.append(PageBreak())
+    
+    # 3. Dependencies
+    story.append(Paragraph("3. Dependencies", heading_style))
+    deps_text = """
+    The project relies on the following key Python packages:
+    
+    • langchain: Core LangChain functionality
+    • langgraph: Graph-based AI agent framework
+    • langchain_community: Community tools and integrations
+    • langchain_core: Core LangChain components
+    • langchain_groq: Groq LLM integration
+    • langchain_openai: OpenAI integration
+    • faiss-cpu: Vector similarity search
+    • streamlit: Web application framework
+    • tavily-python: Web search API integration
+    """
+    story.append(Paragraph(deps_text, styles['Normal']))
+    story.append(Spacer(1, 0.3*inch))
+    
+    # 4. Core Components
+    story.append(Paragraph("4. Core Components", heading_style))
+    
+    # 4.1 Main Application
+    story.append(Paragraph("4.1 Main Application (app.py)", subheading_style))
+    app_code = '''from src.langgraphagenticai.main import load_langgraph_agenticai_app
+
+if __name__=="__main__":
+    load_langgraph_agenticai_app()'''
+    story.append(Preformatted(app_code, code_style))
+    story.append(Paragraph("Simple entry point that imports and runs the main application.", styles['Normal']))
+    story.append(Spacer(1, 0.2*inch))
+    
+    # 4.2 Main Module
+    story.append(Paragraph("4.2 Main Module (main.py)", subheading_style))
+    main_description = """
+    The main.py file contains the core application logic:
+    
+    • Initializes the Streamlit UI
+    • Handles user input and validation
+    • Configures the LLM model (Groq)
+    • Sets up the graph based on selected use case
+    • Manages error handling and displays results
+    
+    Key function: load_langgraph_agenticai_app() orchestrates the entire application flow.
+    """
+    story.append(Paragraph(main_description, styles['Normal']))
+    story.append(Spacer(1, 0.2*inch))
+    
+    # 4.3 LLM Integration
+    story.append(Paragraph("4.3 LLM Integration (GroqLLM)", subheading_style))
+    llm_description = """
+    The GroqLLM class handles integration with Groq's language models:
+    
+    • Manages API key configuration
+    • Supports multiple Groq models (llama3-8b-8192, llama3-70b-8192, gemma2-9b-it)
+    • Provides error handling for API initialization
+    • Returns configured ChatGroq instance for use in the application
+    """
+    story.append(Paragraph(llm_description, styles['Normal']))
+    story.append(Spacer(1, 0.2*inch))
+    
+    # 4.4 State Management
+    story.append(Paragraph("4.4 State Management", subheading_style))
+    state_code = '''from typing_extensions import TypedDict,List
+from langgraph.graph.message import add_messages
+from typing import Annotated
+
+class State(TypedDict):
+    """
+    Represent the structure of the state used in graph
+    """
+    messages: Annotated[List,add_messages]'''
+    story.append(Preformatted(state_code, code_style))
+    story.append(Paragraph("Defines the state structure used throughout the graph, managing message flow.", styles['Normal']))
+    story.append(Spacer(1, 0.2*inch))
+    
+    # 4.5 Graph Builder
+    story.append(Paragraph("4.5 Graph Builder", subheading_style))
+    graph_description = """
+    The GraphBuilder class constructs different types of conversational graphs:
+    
+    • basic_chatbot_build_graph(): Creates a simple chatbot flow
+    • chatbot_with_tools_build_graph(): Creates an enhanced chatbot with tool integration
+    • setup_graph(): Configures the appropriate graph based on use case
+    
+    Uses LangGraph's StateGraph to define nodes, edges, and conditional logic.
+    """
+    story.append(Paragraph(graph_description, styles['Normal']))
+    story.append(PageBreak())
+    
+    # 4.6 Chatbot Nodes
+    story.append(Paragraph("4.6 Chatbot Nodes", subheading_style))
+    nodes_description = """
+    Two types of chatbot nodes are implemented:
+    
+    BasicChatbotNode:
+    • Simple message processing using LLM
+    • Direct invoke of the language model
+    • Returns formatted response
+    
+    ChatbotWithToolNode:
+    • Enhanced with tool integration capabilities
+    • Supports binding tools to the LLM
+    • Handles tool calls and responses
+    • More complex processing pipeline
+    """
+    story.append(Paragraph(nodes_description, styles['Normal']))
+    story.append(Spacer(1, 0.2*inch))
+    
+    # 4.7 Search Tools
+    story.append(Paragraph("4.7 Search Tools", subheading_style))
+    tools_description = """
+    The search_tool.py module provides web search capabilities:
+    
+    • get_tools(): Returns TavilySearchResults tool with max_results=2
+    • create_tool_node(): Creates a ToolNode for graph integration
+    • Enables the chatbot to search the web for current information
+    • Integrates with Tavily API for reliable search results
+    """
+    story.append(Paragraph(tools_description, styles['Normal']))
+    story.append(Spacer(1, 0.2*inch))
+    
+    # 4.8 UI Components
+    story.append(Paragraph("4.8 User Interface Components", subheading_style))
+    ui_description = """
+    The UI system consists of several components:
+    
+    LoadStreamlitUI:
+    • Creates sidebar controls for LLM selection
+    • Handles API key input and validation
+    • Manages use case selection
+    • Provides configuration interface
+    
+    DisplayResultStreamlit:
+    • Renders chat messages in Streamlit
+    • Handles different message types (Human, AI, Tool)
+    • Manages conversation flow display
+    • Supports both basic and tool-enhanced chat modes
+    """
+    story.append(Paragraph(ui_description, styles['Normal']))
+    story.append(Spacer(1, 0.2*inch))
+    
+    # 5. Configuration Files
+    story.append(Paragraph("5. Configuration Files", heading_style))
+    config_description = """
+    The uiconfigfile.ini contains application settings:
+    
+    • PAGE_TITLE: Application title display
+    • LLM_OPTIONS: Available LLM providers
+    • USECASE_OPTIONS: Available chatbot use cases
+    • GROQ_MODEL_OPTIONS: Available Groq models
+    
+    The Config class provides methods to read these settings and make them available throughout the application.
+    """
+    story.append(Paragraph(config_description, styles['Normal']))
+    story.append(Spacer(1, 0.2*inch))
+    
+    # 6. How It Works
+    story.append(Paragraph("6. How It Works", heading_style))
+    workflow_description = """
+    Application Workflow:
+    
+    1. User runs app.py which calls load_langgraph_agenticai_app()
+    2. Streamlit UI loads with sidebar controls for configuration
+    3. User selects LLM provider, model, and use case
+    4. User enters required API keys (Groq, optionally Tavily)
+    5. User types a message in the chat interface
+    6. System configures the selected LLM model
+    7. GraphBuilder creates appropriate graph based on use case
+    8. Message flows through the graph nodes
+    9. For basic chatbot: Direct LLM processing
+    10. For web chatbot: LLM + web search tool integration
+    11. Results are displayed in the chat interface
+    12. Conversation continues with maintained state
+    """
+    story.append(Paragraph(workflow_description, styles['Normal']))
+    story.append(Spacer(1, 0.2*inch))
+    
+    # 7. Setup Instructions
+    story.append(Paragraph("7. Setup Instructions", heading_style))
+    setup_instructions = """
+    To run this project:
+    
+    1. Install dependencies:
+       pip install -r requirements.txt
+    
+    2. Get API keys:
+       • Groq API key from https://console.groq.com/keys
+       • Tavily API key from https://app.tavily.com/home (for web search)
+    
+    3. Run the application:
+       streamlit run app.py
+    
+    4. Open browser to http://localhost:8501
+    
+    5. Configure settings in the sidebar:
+       • Select LLM provider (Groq)
+       • Choose model (llama3-8b-8192, llama3-70b-8192, or gemma2-9b-it)
+       • Enter API key
+       • Select use case (Basic Chatbot or Chatbot With Web)
+       • For web chatbot: Enter Tavily API key
+    
+    6. Start chatting in the main interface
+    """
+    story.append(Paragraph(setup_instructions, styles['Normal']))
+    
+    # Build PDF
+    doc.build(story)
+    print(f"PDF documentation created: {pdf_filename}")
+    return pdf_filename
+
+if __name__ == "__main__":
+    create_pdf_documentation()
